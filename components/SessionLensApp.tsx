@@ -19,10 +19,12 @@ import CostPanel from "./CostPanel";
 import AnomalyPanel from "./AnomalyPanel";
 import HelpOverlay from "./HelpOverlay";
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const SAMPLES: { key: string; label: string; file: string }[] = [
-  { key: "claude", label: "Claude Code", file: "/samples/claude-code.sample.jsonl" },
-  { key: "codex", label: "Codex", file: "/samples/codex.sample.jsonl" },
-  { key: "hermes", label: "Hermes", file: "/samples/hermes.sample.jsonl" },
+  { key: "claude", label: "Claude Code", file: `${BASE_PATH}/samples/claude-code.sample.jsonl` },
+  { key: "codex", label: "Codex", file: `${BASE_PATH}/samples/codex.sample.jsonl` },
+  { key: "hermes", label: "Hermes", file: `${BASE_PATH}/samples/hermes.sample.jsonl` },
 ];
 
 function isEditable(target: EventTarget | null): boolean {
