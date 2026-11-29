@@ -8,6 +8,8 @@ navigable timeline with per-turn token usage, editable cost estimates and
 anomaly flags for retry loops, cache misses, token spikes and context window
 pressure. Nothing is uploaded; parsing and analysis happen client-side.
 
+![demo: loading a sample transcript and navigating the timeline](docs/screenshots/demo.gif)
+
 ![empty state](docs/screenshots/empty-state.png)
 
 ![overview](docs/screenshots/overview.png)
