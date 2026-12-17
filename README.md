@@ -42,7 +42,7 @@ pnpm screenshots  # regenerate docs/screenshots/*
 ## Status
 
 - `v0.1.0` — working static app, deployed at <https://yqecea.github.io/sessionlens/>.
-- GitHub Actions CI and Pages deploy were green on the last pushed commit (`3d76561`, 2026-11-29).
+- GitHub Actions CI was green on the latest commit (checked 2026-12-17).
 - The e2e suite asserts zero serious/critical axe violations and zero console/page errors on the main view.
 - Scope: local transcript analysis only. There is no backend, account system, or upload endpoint.
 
