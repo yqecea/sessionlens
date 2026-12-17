@@ -1,58 +1,54 @@
 # sessionlens
 
-**Live:** https://yqecea.github.io/sessionlens/
+**Live:** <https://yqecea.github.io/sessionlens/>
 
-Agent trace and token-cost debugger that runs entirely in your browser.
-Paste a `.jsonl` transcript from Claude Code, Codex CLI or Hermes and get a
-navigable timeline with per-turn token usage, editable cost estimates and
-anomaly flags for retry loops, cache misses, token spikes and context window
-pressure. Nothing is uploaded; parsing and analysis happen client-side.
+A browser-only agent trace and token-cost debugger for Claude Code, Codex CLI, and Hermes transcripts. Paste a `.jsonl` file and get a navigable timeline with per-turn token usage, editable cost estimates, and anomaly flags. Nothing is uploaded: parsing and analysis run client-side.
 
 ![demo: loading a sample transcript and navigating the timeline](docs/screenshots/demo.gif)
 
-![empty state](docs/screenshots/empty-state.png)
+## Problem
 
-![overview](docs/screenshots/overview.png)
+Agent logs bury the two things that matter most: where the tokens went and where the run went sideways. Session transcripts are large JSONL files, and raw grep does not show cost, cache behavior, or retry patterns.
 
-## Why
+## What's inside
 
-Agent logs bury the two things that matter most: where the tokens went and
-where the run went sideways. sessionlens reads the raw transcript and turns it
-into:
+- **Per-turn token chart** plus a cumulative line, so spikes are visible at a glance.
+- **Editable per-model cost table** (input, output, cache read, cache write rates).
+- **Anomaly flags** pinned to the exact turn: retry loops, cold-cache turns, token spikes above the session median, context-window pressure.
+- **Keyboard-driven detail pane** for every event (`j` / `k`, `/` filter, `?` help, `Escape`).
+- **Sample transcripts** for all three formats under [`public/samples/`](public/samples/): `claude-code.sample.jsonl`, `codex.sample.jsonl`, `hermes.sample.jsonl`.
+- **Visible parse-failure count** in the header, so malformed lines are not dropped silently.
 
-- a per-turn token chart plus a cumulative line, so spikes are visible at a glance
-- an editable per-model cost table (input / output / cache read / cache write rates)
-- anomaly flags pinned to the exact turn: retry loops, cold-cache turns,
-  token spikes above the session median, context window pressure
-- a detail pane for every event, driven entirely by keyboard
-
-## Supported formats
+Supported inputs:
 
 - Claude Code session `.jsonl` exports
 - Codex CLI rollout `.jsonl` logs
 - Hermes agent trace `.jsonl`
-- anything line-delimited the parser can coerce, with a parse-failure count
-  shown in the header so silent drops are visible
+- any line-delimited file the parser can coerce
 
-## Keyboard
+## Run locally
 
-| key | action |
-| --- | ------ |
-| `j` / `k` | move selection down / up |
-| `/` | focus the timeline filter |
-| `?` | keyboard shortcut help |
-| `Escape` | close help / clear filter |
-
-## Develop
+Requirements: Node.js 20+ and pnpm 9 (`packageManager` is pinned to `pnpm@9.15.0`).
 
 ```bash
 pnpm install
-pnpm dev          # next dev
-pnpm test         # vitest unit tests for parsers and analysis
+pnpm dev          # Next.js dev server
+pnpm test         # Vitest unit tests for parsers and analysis
 pnpm build        # static export into out/
-pnpm test:e2e     # playwright: interaction, axe a11y, console-error gates
+pnpm test:e2e     # Playwright: interaction, axe accessibility, console-error gates
 pnpm screenshots  # regenerate docs/screenshots/*
 ```
 
-The e2e suite asserts zero serious/critical axe violations (WCAG AA) and zero
-console/page errors on the main view.
+## Status
+
+- `v0.1.0` — working static app, deployed at <https://yqecea.github.io/sessionlens/>.
+- GitHub Actions CI and Pages deploy were green on the last pushed commit (`3d76561`, 2026-11-29).
+- The e2e suite asserts zero serious/critical axe violations and zero console/page errors on the main view.
+- Scope: local transcript analysis only. There is no backend, account system, or upload endpoint.
+
+## Links
+
+- Live app: <https://yqecea.github.io/sessionlens/>
+- Sample transcripts: [`public/samples/`](public/samples/)
+- Screenshots: [`docs/screenshots/`](docs/screenshots/)
+- License: [MIT](LICENSE)
